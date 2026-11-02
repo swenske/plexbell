@@ -42,3 +42,10 @@ func TestPosterAndLink(t *testing.T) {
 		t.Error("Category")
 	}
 }
+
+func TestDigestHasNoPoster(t *testing.T) {
+	d := Announcement{Kind: KindDigest, Digest: []Announcement{{Kind: KindMovie, Items: []Item{{Thumb: "/m"}}}}}
+	if p := d.Poster(); p != "" {
+		t.Errorf("digest poster %q", p)
+	}
+}

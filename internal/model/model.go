@@ -161,12 +161,7 @@ func (a Announcement) LinkKey() string {
 // Poster is the Plex path of the image attached to the notification.
 func (a Announcement) Poster() string {
 	if a.Kind == KindDigest {
-		for _, d := range a.Digest {
-			if p := d.Poster(); p != "" {
-				return p
-			}
-		}
-		return ""
+		return "" // the poster of one item would misrepresent a summary of many
 	}
 	p := a.Primary()
 	switch a.Kind {

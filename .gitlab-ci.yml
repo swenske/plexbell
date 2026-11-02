@@ -143,7 +143,7 @@ deb:
       - dist/
     expire_in: 30 days
 
-image:
+docker-image:
   extends: [.docker, .tag-rules]
   stage: build
   script:
@@ -170,7 +170,7 @@ trivy:
     entrypoint: [""]
   stage: publish
   needs:
-    - image
+    - docker-image
   allow_failure: true
   variables:
     TRIVY_USERNAME: $CI_REGISTRY_USER
