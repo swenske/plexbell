@@ -100,6 +100,7 @@ type Notifier struct {
 	Summary      *bool               `yaml:"summary"`
 	SummaryMax   int                 `yaml:"summary_max"`
 	Buttons      *bool               `yaml:"buttons"`
+	AppLinks     *bool               `yaml:"app_links"`
 	Icon         string              `yaml:"icon"`
 	Servers      []string            `yaml:"servers"`
 	Libraries    []string            `yaml:"libraries"`
@@ -113,6 +114,9 @@ func (n Notifier) PosterEnabled() bool { return n.Poster == nil || *n.Poster }
 
 // SummaryEnabled reports whether the summary is included (default true).
 func (n Notifier) SummaryEnabled() bool { return n.Summary == nil || *n.Summary }
+
+// AppLinksEnabled reports whether links go to watch.plex.tv when possible (default true).
+func (n Notifier) AppLinksEnabled() bool { return n.AppLinks == nil || *n.AppLinks }
 
 // ButtonsEnabled reports whether action buttons are added (default true).
 func (n Notifier) ButtonsEnabled() bool { return n.Buttons == nil || *n.Buttons }

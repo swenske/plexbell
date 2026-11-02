@@ -82,9 +82,17 @@ Static binaries and the `.deb` files are also attached to every
 | digest | `37 new items on home` | "12 movies · 3 shows (25 episodes) · 2 albums" and the first ten |
 
 Each carries the poster (resized by Plex, about 50 to 100 KB), an emoji tag, the plexbell icon, a click
-action and up to three buttons: Open in Plex, IMDb and TMDB (or TVDB). The link opens
-`app.plex.tv`, which works for every account the server is shared with: you can give the topic to
-friends.
+action and up to three buttons:
+
+- **Open in Plex** (also what a tap on the notification opens): for movies and shows Plex knows, their
+  `watch.plex.tv` page, down to the season or the episode; phones with the Plex app open it in the app,
+  which shows where to watch it, your server included. Items Plex does not know (home videos,
+  downloads in a library without agent), music and digests open the server in the Plex web app.
+- **Plex Web**: the item on your server in the Plex web app (`app.plex.tv`, or your `web_url`), handy on
+  a computer. It works for every account the server is shared with: you can give the topic to friends.
+- **IMDb**, then TMDB or TVDB when there is room.
+
+`app_links: false` makes every link go to the Plex web app.
 
 ## How it works
 
@@ -102,6 +110,9 @@ friends.
 - **Deduplication**: an item is identified by its Plex GUID (`plex://movie/...`), else its IMDb/TMDB/TVDB
   id, else its type and titles (libraries without agent). An identity announced once, by any server, is
   not announced again for 30 days, even if a rescan gives the item a new rating key.
+- **Links**: `watch.plex.tv` pages are built from the slug Plex stores for matched movies and shows
+  (`watch.plex.tv/movie/<slug>`, `/show/<slug>/season/<n>/episode/<m>`); the custom `plex://` scheme
+  only opens the app's home screen, so it is not used.
 - **Delivery**: per notifier, above `max_notifications` announcements at once, a digest. The poster is
   uploaded with the message (ntfy `PUT` with attachment); if the ntfy server refuses attachments the
   message goes without it. Failures are retried twice (5 s, 30 s).
@@ -139,7 +150,8 @@ errors, and `plexbell check` validates everything.
 | `notifiers[].priority` | `3` | 1 to 5 |
 | `notifiers[].poster` / `poster_width` | `true` / `600` | attach the poster, its width in pixels |
 | `notifiers[].summary` / `summary_max` | `true` / `350` | include the summary, cut at this many characters |
-| `notifiers[].buttons` | `true` | Open in Plex, IMDb, TMDB |
+| `notifiers[].buttons` | `true` | Open in Plex, Plex Web, IMDb (TMDB when there is room) |
+| `notifiers[].app_links` | `true` | movies and shows link to `watch.plex.tv` (opens the Plex app on phones) |
 | `notifiers[].icon` | the plexbell logo | icon URL (JPEG/PNG), `none` to disable |
 | `notifiers[].servers` / `libraries` / `types` | all | filters; types among `movie`, `show`, `music` |
 | `notifiers[].templates` | built-in | per kind, see below |
@@ -164,7 +176,8 @@ notifiers:
 ```
 
 Fields: `.Kind`, `.Server`, `.Library`, `.Title`, `.Year`, `.Summary`, `.Genres` (list, at most three),
-`.Duration`, `.Rating` (`★ 8.5`), `.Content` (PG-13...), `.Studio`, `.Quality` (`4K`, `1080p`), `.Link`;
+`.Duration`, `.Rating` (`★ 8.5`), `.Content` (PG-13...), `.Studio`, `.Quality` (`4K`, `1080p`), `.Link`
+(what a tap opens), `.AppLink` (watch.plex.tv, may be empty), `.WebLink` (Plex web app);
 episodes and seasons: `.Show`, `.Season`, `.Episode`, `.EpisodeTitle`, `.Episodes`, `.NewEpisodes`,
 `.EpisodeRange`, `.EpisodesText`, `.Seasons`; albums: `.Artist`, `.Album`, `.Tracks`, `.TracksText`;
 digests: `.Count`, `.Counts`, `.Lines` (list), `.More`. Functions: `join`, `dot` (joins the non-empty

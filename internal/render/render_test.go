@@ -185,3 +185,45 @@ func TestHelpers(t *testing.T) {
 		t.Errorf("link %q", got)
 	}
 }
+
+func TestAppLinks(t *testing.T) {
+	r, _ := New("fr", nil)
+	o := opts()
+	o.AppLinks = true
+	mv := movie()
+	mv.Slug = "dune-part-two"
+	m := r.Render(model.Announcement{Kind: model.KindMovie, Server: srv, Library: "Films", Items: []model.Item{mv}}, o)
+	web := "https://app.plex.tv/desktop/#!/server/abc123/details?key=%2Flibrary%2Fmetadata%2F42"
+	if m.Click != "https://watch.plex.tv/movie/dune-part-two" {
+		t.Errorf("click %q", m.Click)
+	}
+	if len(m.Actions) != 3 || m.Actions[0].URL != m.Click || m.Actions[1].Label != "Plex Web" || m.Actions[1].URL != web ||
+		m.Actions[2].Label != "IMDb" {
+		t.Errorf("actions %+v", m.Actions)
+	}
+
+	ep := episode(3, 4)
+	ep.ShowSlug = "the-bear"
+	cases := map[model.Kind]string{
+		model.KindEpisode: "https://watch.plex.tv/show/the-bear/season/3/episode/4",
+		model.KindSeason:  "https://watch.plex.tv/show/the-bear/season/3",
+		model.KindShow:    "https://watch.plex.tv/show/the-bear",
+	}
+	for kind, want := range cases {
+		m := r.Render(model.Announcement{Kind: kind, Server: srv, Library: "Séries", Items: []model.Item{ep}, Show: show()}, o)
+		if m.Click != want {
+			t.Errorf("%s: click %q want %q", kind, m.Click, want)
+		}
+	}
+
+	// unknown to Plex (no slug: library without agent), music, digest: the server link
+	yt := episode(2026, 12)
+	m = r.Render(model.Announcement{Kind: model.KindEpisode, Server: srv, Library: "YouTube", Items: []model.Item{yt}}, o)
+	if !strings.HasPrefix(m.Click, "https://app.plex.tv/") || len(m.Actions) != 1 {
+		t.Errorf("no slug: click %q actions %+v", m.Click, m.Actions)
+	}
+	al := model.Item{Server: srv, Type: "album", RatingKey: "7", Title: "A", Slug: "x"}
+	if m = r.Render(model.Announcement{Kind: model.KindAlbum, Server: srv, Items: []model.Item{al}}, o); !strings.HasPrefix(m.Click, "https://app.plex.tv/") {
+		t.Errorf("album click %q", m.Click)
+	}
+}

@@ -60,6 +60,7 @@ func ToItem(srv model.Server, library string, m plex.Metadata) model.Item {
 		Quality:   quality(m.Media),
 		GUID:      m.GUID,
 		GUIDs:     m.GUIDList(),
+		Slug:      m.Slug,
 		AddedAt:   time.Unix(m.AddedAt, 0),
 	}
 	if it.Rating == 0 {
@@ -73,6 +74,7 @@ func ToItem(srv model.Server, library string, m plex.Metadata) model.Item {
 		it.Show = m.GrandparentTitle
 		it.ShowKey = string(m.GrandparentRatingKey)
 		it.ShowThumb = m.GrandparentThumb
+		it.ShowSlug = m.GrandparentSlug
 		it.Season = m.ParentIndex
 		it.SeasonKey = string(m.ParentRatingKey)
 		it.SeasonThumb = m.ParentThumb
@@ -100,6 +102,7 @@ func ToShow(m *plex.Metadata) *model.Show {
 		Studio:    m.Studio,
 		Rating:    m.AudienceRating,
 		GUIDs:     m.GUIDList(),
+		Slug:      m.Slug,
 	}
 	if m.AddedAt > 0 {
 		s.AddedAt = time.Unix(m.AddedAt, 0)

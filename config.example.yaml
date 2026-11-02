@@ -51,7 +51,8 @@ notifiers:
     #poster_width: 600
     #summary: true
     #summary_max: 350                 # characters
-    #buttons: true                    # Open in Plex, IMDb, TMDB
+    #buttons: true                    # Open in Plex, Plex Web, IMDb (TMDB when there is room)
+    #app_links: true                  # movies and shows link to watch.plex.tv: phones open the Plex app
     #icon: none                       # notification icon URL, "none" to disable
     # Filters (all optional): server names, library titles, and types among movie, show, music
     #servers: [home]

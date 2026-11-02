@@ -89,6 +89,7 @@ type image struct {
 // Options returns the rendering options of a notifier.
 func Options(c config.Notifier) render.Options {
 	return render.Options{
+		AppLinks:   c.AppLinksEnabled(),
 		Summary:    c.SummaryEnabled(),
 		SummaryMax: c.SummaryMax,
 		Buttons:    c.ButtonsEnabled(),

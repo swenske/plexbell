@@ -17,6 +17,7 @@ import (
 
 // Options are the per-notifier rendering choices.
 type Options struct {
+	AppLinks   bool // link to watch.plex.tv (opens the Plex app on phones) when Plex knows the item
 	Summary    bool
 	SummaryMax int
 	Buttons    bool
@@ -56,7 +57,9 @@ type View struct {
 	Counts       string
 	Lines        []string
 	More         int
-	Link         string
+	Link         string // what a tap on the notification opens
+	AppLink      string // watch.plex.tv page (empty when Plex does not know the item)
+	WebLink      string // the item on the server, in the Plex web app
 }
 
 // Renderer renders the messages of one notifier.
@@ -131,7 +134,7 @@ func (r *Renderer) Render(a model.Announcement, o Options) notify.Message {
 		Icon:     o.Icon,
 	}
 	if o.Buttons {
-		m.Actions = r.actions(a, v.Link)
+		m.Actions = r.actions(a, v)
 	}
 	return m
 }
@@ -149,7 +152,10 @@ func (r *Renderer) View(a model.Announcement, o Options) View {
 		Content: p.Content,
 		Studio:  p.Studio,
 		Quality: p.Quality,
-		Link:    Link(a.Server, a.LinkKey()),
+		WebLink: Link(a.Server, a.LinkKey()),
+	}
+	if o.AppLinks {
+		v.AppLink = AppLink(a)
 	}
 	summary := p.Summary
 	switch a.Kind {
@@ -186,8 +192,12 @@ func (r *Renderer) View(a model.Announcement, o Options) View {
 		v.Duration = r.duration(p.Duration)
 	case model.KindDigest:
 		r.digest(&v, a, o)
-		v.Link = Link(a.Server, "")
+		v.WebLink, v.AppLink = Link(a.Server, ""), ""
 		summary = ""
+	}
+	v.Link = v.WebLink
+	if v.AppLink != "" {
+		v.Link = v.AppLink
 	}
 	if o.Summary {
 		v.Summary = truncate(summary, o.SummaryMax)
@@ -296,8 +306,13 @@ func (r *Renderer) line(a model.Announcement) string {
 	return p.Title
 }
 
-func (r *Renderer) actions(a model.Announcement, link string) []notify.Action {
-	out := []notify.Action{{Label: r.w.openInPlex, URL: link}}
+// actions are the buttons: Open in Plex, Plex Web when the first one goes to watch.plex.tv, then
+// IMDb and TMDB/TVDB while there is room (ntfy shows three).
+func (r *Renderer) actions(a model.Announcement, v View) []notify.Action {
+	out := []notify.Action{{Label: r.w.openInPlex, URL: v.Link}}
+	if v.AppLink != "" {
+		out = append(out, notify.Action{Label: "Plex Web", URL: v.WebLink})
+	}
 	if a.Kind == model.KindDigest || a.Kind == model.KindAlbum {
 		return out
 	}
@@ -338,7 +353,49 @@ func (r *Renderer) actions(a model.Announcement, link string) []notify.Action {
 	case tvdb != "":
 		out = append(out, notify.Action{Label: "TVDB", URL: tvdb})
 	}
+	if len(out) > maxActions {
+		out = out[:maxActions]
+	}
 	return out
+}
+
+const (
+	maxActions = 3 // what ntfy displays
+	watchURL   = "https://watch.plex.tv/"
+)
+
+// AppLink is the watch.plex.tv page of a movie or show known to Plex: phones with the Plex app open
+// it in the app (a link to the server item, app.plex.tv, opens a browser). Empty for items Plex does
+// not know (libraries without agent, unmatched items) and for music.
+func AppLink(a model.Announcement) string {
+	p := a.Primary()
+	switch a.Kind {
+	case model.KindMovie:
+		if p.Slug != "" {
+			return watchURL + "movie/" + url.PathEscape(p.Slug)
+		}
+	case model.KindEpisode, model.KindSeason, model.KindShow:
+		slug := p.ShowSlug
+		if a.Show != nil && a.Show.Slug != "" {
+			slug = a.Show.Slug
+		}
+		if slug != "" {
+			return watchURL + "show/" + url.PathEscape(slug) + showPath(a)
+		}
+	}
+	return ""
+}
+
+// showPath narrows a show link to the season or the episode.
+func showPath(a model.Announcement) string {
+	p := a.Primary()
+	switch a.Kind {
+	case model.KindEpisode:
+		return "/season/" + itoa(p.Season) + "/episode/" + itoa(p.Episode)
+	case model.KindSeason:
+		return "/season/" + itoa(p.Season)
+	}
+	return ""
 }
 
 // Link is the Plex web app URL of an item (or of the server when ratingKey is empty).

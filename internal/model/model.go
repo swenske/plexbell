@@ -58,12 +58,14 @@ type Item struct {
 	Quality   string // 4K, 1080p...
 	GUID      string
 	GUIDs     []string // imdb://, tmdb://, tvdb://...
+	Slug      string   // watch.plex.tv name (movies matched by the Plex agent)
 	AddedAt   time.Time
 
 	// episodes
 	Show        string
 	ShowKey     string
 	ShowThumb   string
+	ShowSlug    string
 	Season      int
 	SeasonKey   string
 	SeasonThumb string
@@ -122,6 +124,7 @@ type Show struct {
 	Studio    string
 	Rating    float64
 	GUIDs     []string
+	Slug      string
 	AddedAt   time.Time
 }
 

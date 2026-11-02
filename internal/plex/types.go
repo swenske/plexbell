@@ -76,6 +76,8 @@ type Metadata struct {
 	GrandparentRatingKey  Str             `json:"grandparentRatingKey"`
 	GrandparentTitle      string          `json:"grandparentTitle"`
 	GrandparentThumb      string          `json:"grandparentThumb"`
+	Slug                  string          `json:"slug"`            // watch.plex.tv name of a movie or show
+	GrandparentSlug       string          `json:"grandparentSlug"` // of the show of an episode
 	LibrarySectionID      Str             `json:"librarySectionID"`
 	LibraryTitle          string          `json:"librarySectionTitle"`
 	OriginallyAvailableAt string          `json:"originallyAvailableAt"`
