@@ -1,0 +1,8 @@
+.git
+bin
+dist
+*.md
+!README.md
+docs
+packaging
+.gitlab*

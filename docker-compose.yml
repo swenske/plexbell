@@ -1,0 +1,21 @@
+# plexbell with Docker Compose: put config.yaml (from config.example.yaml) and .env next to this file.
+# The configuration reads the tokens from the environment (${PLEX_TOKEN}, ${NTFY_TOKEN}), so
+# config.yaml holds no secret and can stay world-readable (the container runs as uid 65532).
+services:
+  plexbell:
+    image: registry.sw-servers.net/swenske/plexbell:latest
+    container_name: plexbell
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      PLEX_TOKEN: ${PLEX_TOKEN:?set it in .env}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+      - plexbell-data:/data
+    # Uncomment with "listen: 0.0.0.0:9469" in config.yaml for /healthz and /metrics
+    #ports:
+    #  - "9469:9469"
+
+volumes:
+  plexbell-data:

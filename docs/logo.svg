@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>plexbell</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB627"/>
+      <stop offset="1" stop-color="#FF6B2C"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="#fff">
+    <circle cx="256" cy="116" r="20"/>
+    <path d="M256 126c-64 0-100 50-100 116v58c0 22-16 38-34 48h268c-18-10-34-26-34-48v-58c0-66-36-116-100-116z"/>
+    <rect x="112" y="340" width="288" height="26" rx="13"/>
+    <circle cx="256" cy="396" r="28"/>
+  </g>
+  <path d="M230 196v104l84-52z" fill="url(#bg)"/>
+</svg>

@@ -1,0 +1,47 @@
+[Unit]
+Description=plexbell - notifications for new items on Plex Media Servers
+Documentation=https://gitlab.sw-servers.net/swenske/plexbell
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=plexbell
+Group=plexbell
+# Variables used as ${NAME} in the configuration (tokens) can go in this file, mode 0600
+EnvironmentFile=-/etc/default/plexbell
+Environment=PLEXBELL_STATE_FILE=/var/lib/plexbell/state.json
+ExecStart=/usr/bin/plexbell run -c /etc/plexbell/config.yaml
+Restart=on-failure
+RestartSec=10s
+StateDirectory=plexbell
+StateDirectoryMode=0750
+UMask=0077
+
+# Hardening: plexbell only needs the network and its state directory
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+
+[Install]
+WantedBy=multi-user.target

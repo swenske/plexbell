@@ -1,0 +1,5 @@
+/bin/
+/dist/
+/plexbell
+*.test
+/coverage.out

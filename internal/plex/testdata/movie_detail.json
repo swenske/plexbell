@@ -1,0 +1,104 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 1,
+  "librarySectionTitle": "Films",
+  "librarySectionUUID": "d4da86e7-9683-4b27-a2d2-aea93879b33f",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "Metadata": [
+   {
+    "ratingKey": "48667",
+    "key": "/library/metadata/48667",
+    "guid": "plex://movie/67d4d90f8903a5ef64fc1007",
+    "slug": "de-gaulle-liberte",
+    "studio": "Pathé",
+    "type": "movie",
+    "title": "La Bataille de Gaulle : J’écris ton nom",
+    "titleSort": "Bataille de Gaulle : J’ecris ton nom",
+    "librarySectionTitle": "Films",
+    "librarySectionID": 1,
+    "librarySectionKey": "/library/sections/1",
+    "summary": "Pendant la Seconde Guerre mondiale, le général de Gaulle tente de se faire reconnaître comme le représentant de la France libre. Il continue sa sa lutte politique, notamment contre le général Giraud en Afrique française, tout en ayant des relations tendues avec le président américain Franklin Delano Roosevelt. En pleine guerre du Désert, notamment la bataille de Ksar Ghilane, le général tente d'aider la Résistance française, en échangeant régulièrement avec Jean Moulin, jusqu'à la Libération de Paris.",
+    "audienceRating": 7.9,
+    "year": 2026,
+    "thumb": "/library/metadata/48667/thumb/1793251695",
+    "art": "/library/metadata/48667/art/1793251695",
+    "duration": 9567722,
+    "originallyAvailableAt": "2026-06-26",
+    "addedAt": 1793251695,
+    "updatedAt": 1793251695,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/48668",
+    "Media": [
+     {
+      "videoResolution": "4k"
+     },
+     {
+      "videoResolution": "1080"
+     }
+    ],
+    "Genre": [
+     {
+      "id": 86,
+      "filter": "genre=86",
+      "tag": "Guerre",
+      "count": 40
+     },
+     {
+      "id": 523,
+      "filter": "genre=523",
+      "tag": "Biography",
+      "count": 48
+     },
+     {
+      "id": 87,
+      "filter": "genre=87",
+      "tag": "Histoire",
+      "count": 48
+     },
+     {
+      "id": 7,
+      "filter": "genre=7",
+      "tag": "Drame",
+      "count": 403
+     },
+     {
+      "id": 153,
+      "filter": "genre=153",
+      "tag": "Adventure",
+      "count": 228
+     }
+    ],
+    "Guid": [
+     {
+      "id": "imdb://tt35856133"
+     },
+     {
+      "id": "tmdb://1165369"
+     },
+     {
+      "id": "tvdb://359982"
+     }
+    ],
+    "Rating": [
+     {
+      "image": "imdb://image.rating",
+      "value": 7.9,
+      "type": "audience",
+      "count": 774
+     },
+     {
+      "image": "themoviedb://image.rating",
+      "value": 7.8,
+      "type": "audience",
+      "count": 769
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+# plexbell configuration. Every key is documented in the README; only servers and notifiers are required.
+# Values can use ${VARIABLE} (environment) and secrets can be read from files (token_file, password_file).
+
+# Language of the notifications: en or fr
+language: en
+
+# Safety-net poll of every library (new items are usually caught at once through the server's
+# websocket; this also catches up after plexbell or Plex was down)
+poll_interval: 5m
+
+# Where plexbell remembers what it has seen and announced (default /var/lib/plexbell/state.json;
+# the Docker image sets PLEXBELL_STATE_FILE=/data/state.json)
+#state_file: /var/lib/plexbell/state.json
+
+# Serve /healthz and /metrics (Prometheus) on this address; unset = no HTTP listener
+#listen: 127.0.0.1:9469
+
+#log:
+#  format: text   # text or json (ECS-like field names)
+#  level: info    # debug shows every item found and every websocket event
+
+servers:
+  - name: home                        # shown in the notifications
+    url: http://192.168.1.10:32400    # how plexbell reaches the server
+    token: ${PLEX_TOKEN}              # or token_file: /etc/plexbell/plex.token
+    # Only these libraries (titles), or all but these:
+    #libraries: [Movies, TV Shows]
+    #exclude_libraries: [Home Videos]
+    # Where links in notifications open; default the Plex web app (works for everyone the server
+    # is shared with). Your own address: https://plex.example.net/web/index.html
+    #web_url: https://app.plex.tv/desktop
+    # Real-time detection through the server's websocket (default true)
+    #realtime: true
+    # For an https URL with a certificate that does not match (direct IP):
+    #insecure_skip_verify: false
+
+#grouping:
+#  window: 3m              # wait for the other episodes of a season before announcing
+#  metadata_wait: 15m      # wait at most this long for Plex to find the poster and summary
+#  max_notifications: 10   # more announcements at once: one summary notification instead
+#  dedupe_across_servers: true   # the same movie or episode on several servers is announced once
+
+notifiers:
+  - name: me
+    type: ntfy
+    url: https://ntfy.sh
+    topic: my-plex-news-change-me     # on ntfy.sh, anyone who knows the topic can read it
+    #token: ${NTFY_TOKEN}             # or token_file:, or username: + password:
+    #priority: 3                      # 1 (min) to 5 (max)
+    #poster: true                     # attach the poster (needs attachments on the ntfy server)
+    #poster_width: 600
+    #summary: true
+    #summary_max: 350                 # characters
+    #buttons: true                    # Open in Plex, IMDb, TMDB
+    #icon: none                       # notification icon URL, "none" to disable
+    # Filters (all optional): server names, library titles, and types among movie, show, music
+    #servers: [home]
+    #libraries: [Movies, TV Shows]
+    #types: [movie, show]
+    # Replace the title and/or message of a kind (movie, episode, season, show, album, digest);
+    # Go text/template syntax, fields listed in the README
+    #templates:
+    #  movie:
+    #    title: "🎬 {{.Title}} ({{.Year}})"

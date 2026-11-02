@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>ci-cd/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Go modules and base images end up in the binary or the image: patch release",
+      "matchManagers": ["gomod", "dockerfile"],
+      "semanticCommitType": "fix"
+    },
+    {
+      "matchManagers": ["gitlabci", "gitlabci-include", "docker-compose", "regex"],
+      "semanticCommitType": "ci"
+    },
+    {
+      "description": "The Go toolchain and its CI image move together",
+      "groupName": "go",
+      "matchPackageNames": ["go", "golang"]
+    }
+  ],
+  "postUpdateOptions": ["gomodTidy"]
+}

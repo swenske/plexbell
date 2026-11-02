@@ -1,0 +1,115 @@
+{
+ "MediaContainer": {
+  "size": 2,
+  "totalSize": 784,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/movie-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 1,
+  "librarySectionTitle": "Films",
+  "librarySectionUUID": "d4da86e7-9683-4b27-a2d2-aea93879b33f",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "thumb": "/:/resources/movie.png",
+  "title1": "Films",
+  "title2": "All Films",
+  "viewGroup": "movie",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "48667",
+    "key": "/library/metadata/48667",
+    "guid": "plex://movie/67d4d90f8903a5ef64fc1007",
+    "slug": "de-gaulle-liberte",
+    "studio": "Pathé",
+    "type": "movie",
+    "title": "La Bataille de Gaulle : J’écris ton nom",
+    "titleSort": "Bataille de Gaulle : J’ecris ton nom",
+    "summary": "Pendant la Seconde Guerre mondiale, le général de Gaulle tente de se faire reconnaître comme le représentant de la France libre. Il continue sa sa lutte politique, notamment contre le général Giraud en Afrique française, tout en ayant des relations tendues avec le président américain Franklin Delano Roosevelt. En pleine guerre du Désert, notamment la bataille de Ksar Ghilane, le général tente d'aider la Résistance française, en échangeant régulièrement avec Jean Moulin, jusqu'à la Libération de Paris.",
+    "audienceRating": 7.9,
+    "year": 2026,
+    "thumb": "/library/metadata/48667/thumb/1793251695",
+    "art": "/library/metadata/48667/art/1793251695",
+    "duration": 9567722,
+    "originallyAvailableAt": "2026-06-26",
+    "addedAt": 1793251695,
+    "updatedAt": 1793251695,
+    "audienceRatingImage": "imdb://image.rating",
+    "chapterSource": "media",
+    "primaryExtraKey": "/library/metadata/48668",
+    "Media": [
+     {
+      "videoResolution": "4k"
+     },
+     {
+      "videoResolution": "1080"
+     }
+    ],
+    "Guid": [
+     {
+      "id": "imdb://tt35856133"
+     },
+     {
+      "id": "tmdb://1165369"
+     },
+     {
+      "id": "tvdb://359982"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Guerre"
+     },
+     {
+      "tag": "Biography"
+     }
+    ]
+   },
+   {
+    "ratingKey": "48666",
+    "key": "/library/metadata/48666",
+    "guid": "plex://movie/60a7714b11abb9002d870e3f",
+    "slug": "haps-crime-doesnt-pay",
+    "studio": "Engizek Films GmbH",
+    "type": "movie",
+    "title": "Haps - Crime Doesn't Pay",
+    "originalTitle": "Haps: Crime Doesn't Pay",
+    "summary": "D'apparence innocente, Alexander Rothstein se retrouve en prison pour trafic de drogue. Mais il doit aussi subvenir aux besoins de sa compagne enceinte, Julia, et de leur enfant à naître.",
+    "audienceRating": 6.1,
+    "year": 2025,
+    "thumb": "/library/metadata/48666/thumb/1792945226",
+    "art": "/library/metadata/48666/art/1792945226",
+    "duration": 7713504,
+    "originallyAvailableAt": "2025-03-27",
+    "addedAt": 1792945226,
+    "updatedAt": 1792945226,
+    "audienceRatingImage": "imdb://image.rating",
+    "Media": [
+     {
+      "videoResolution": "1080"
+     }
+    ],
+    "Guid": [
+     {
+      "id": "imdb://tt14678976"
+     },
+     {
+      "id": "tmdb://1300258"
+     },
+     {
+      "id": "tvdb://365638"
+     }
+    ],
+    "Genre": [
+     {
+      "tag": "Crime"
+     },
+     {
+      "tag": "Drame"
+     }
+    ]
+   }
+  ]
+ }
+}

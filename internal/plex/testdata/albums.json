@@ -1,0 +1,52 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "totalSize": 2323,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/artist-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 2,
+  "librarySectionTitle": "Musique",
+  "librarySectionUUID": "35b4fef6-377a-4d73-af61-e4772e9189db",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "thumb": "/:/resources/artist.png",
+  "title1": "Musique",
+  "title2": "All Artists",
+  "viewGroup": "artist",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "48305",
+    "key": "/library/metadata/48305/children",
+    "parentRatingKey": "48304",
+    "guid": "plex://album/5f6aaaeb536c3902936a7e0b",
+    "parentGuid": "plex://artist/5d07bc1d403c6402904bddbc",
+    "studio": "Arista",
+    "type": "album",
+    "title": "The Essential Tom Browne: The GRP/Arista Years",
+    "titleSort": "Essential Tom Browne: The GRP/Arista Years",
+    "parentKey": "/library/metadata/48304",
+    "parentTitle": "Tom Browne",
+    "summary": "",
+    "index": 1,
+    "lastViewedAt": 1793357710,
+    "year": 2017,
+    "thumb": "/library/metadata/48305/thumb/1791233417",
+    "art": "/library/metadata/48304/art/1792118032",
+    "parentThumb": "/library/metadata/48304/thumb/1792118032",
+    "originallyAvailableAt": "2017-10-27",
+    "addedAt": 1791233404,
+    "updatedAt": 1791233417,
+    "loudnessAnalysisVersion": "2",
+    "Guid": [
+     {
+      "id": "mbid://6c7c6b27-f932-45be-9edb-89b9d87ac809"
+     }
+    ]
+   }
+  ]
+ }
+}

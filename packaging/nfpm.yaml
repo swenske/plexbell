@@ -1,0 +1,51 @@
+# nfpm configuration of the .deb (ARCH, VERSION and BINARY come from the environment, see the Makefile)
+name: plexbell
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+version_schema: semver
+section: video
+priority: optional
+maintainer: Sébastien Wenske <sebastien@wenske.fr>
+description: |-
+  Notifications for new items on Plex Media Servers
+  plexbell watches one or more Plex Media Servers and sends a notification
+  (ntfy) with the poster, the summary and a link when movies, episodes or
+  albums are added. Episodes of a season are grouped, the same media on
+  several servers is announced once.
+vendor: sw-servers.net
+homepage: https://gitlab.sw-servers.net/swenske/plexbell
+license: MIT
+
+contents:
+  - src: ${BINARY}
+    dst: /usr/bin/plexbell
+    expand: true
+    file_info:
+      mode: 0755
+  - src: packaging/plexbell.service
+    dst: /usr/lib/systemd/system/plexbell.service
+    file_info:
+      mode: 0644
+  - src: packaging/sysusers.conf
+    dst: /usr/lib/sysusers.d/plexbell.conf
+    file_info:
+      mode: 0644
+  - src: config.example.yaml
+    dst: /etc/plexbell/config.yaml
+    type: config|noreplace
+    file_info:
+      mode: 0640
+  - src: README.md
+    dst: /usr/share/doc/plexbell/README.md
+    file_info:
+      mode: 0644
+  - src: LICENSE
+    dst: /usr/share/doc/plexbell/copyright
+    file_info:
+      mode: 0644
+
+scripts:
+  postinstall: packaging/postinst.sh
+  preremove: packaging/prerm.sh
+  postremove: packaging/postrm.sh

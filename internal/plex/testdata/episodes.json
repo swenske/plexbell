@@ -1,0 +1,153 @@
+{
+ "MediaContainer": {
+  "size": 3,
+  "totalSize": 518,
+  "offset": 0,
+  "allowSync": true,
+  "art": "/:/resources/show-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 5,
+  "librarySectionTitle": "TV Shows",
+  "librarySectionUUID": "508cae57-fb7b-40f7-bab7-498f5df88181",
+  "mediaTagPrefix": "/system/bundle/media/flags/",
+  "mediaTagVersion": 1792751798,
+  "nocache": true,
+  "thumb": "/:/resources/show.png",
+  "title1": "TV Shows",
+  "title2": "All Shows",
+  "viewGroup": "show",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "48779",
+    "key": "/library/metadata/48779",
+    "parentRatingKey": "48778",
+    "grandparentRatingKey": "46727",
+    "guid": "plex://episode/68bcaddec308cbbf0af59ee5",
+    "parentGuid": "plex://season/68e7dab645051f4db9f57ba2",
+    "grandparentGuid": "plex://show/66aaeee739a7f8cce575083a",
+    "grandparentSlug": "dexter-resurrection-1",
+    "type": "episode",
+    "title": "Risky Business",
+    "grandparentKey": "/library/metadata/46727",
+    "parentKey": "/library/metadata/48778",
+    "grandparentTitle": "Dexter : Résurrection",
+    "parentTitle": "Season 2",
+    "originalTitle": "Dexter: Resurrection",
+    "contentRating": "TV-MA",
+    "summary": "Dexter peine à trouver un sens à sa vie au-delà de la traque alors qu'Harrison entame sa carrière au sein du NYPD. Un nouveau tueur audacieux sème l'inquiétude dans la ville.",
+    "index": 1,
+    "parentIndex": 2,
+    "audienceRating": 5.7,
+    "year": 2026,
+    "thumb": "/library/metadata/48779/thumb/1793510127",
+    "art": "/library/metadata/46727/art/1789779692",
+    "parentThumb": "/library/metadata/48778/thumb/1793510127",
+    "grandparentThumb": "/library/metadata/46727/thumb/1789779692",
+    "grandparentArt": "/library/metadata/46727/art/1789779692",
+    "duration": 3028233,
+    "originallyAvailableAt": "2026-11-01",
+    "addedAt": 1793510126,
+    "updatedAt": 1793510127,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "chapterSource": "media",
+    "Media": [
+     {
+      "videoResolution": "4k"
+     }
+    ],
+    "Guid": [
+     {
+      "id": "imdb://tt38162679"
+     },
+     {
+      "id": "tmdb://7781685"
+     },
+     {
+      "id": "tvdb://11872315"
+     }
+    ]
+   },
+   {
+    "ratingKey": "48789",
+    "key": "/library/metadata/48789",
+    "parentRatingKey": "48781",
+    "grandparentRatingKey": "48780",
+    "guid": "local://48789",
+    "parentGuid": "local://48781",
+    "grandparentGuid": "plex://show/5e165ad63d4bbb00375a4a3a",
+    "grandparentSlug": "lupin",
+    "type": "episode",
+    "title": "Episode 8",
+    "titleSort": "Bienvenue a l'hotel hante",
+    "grandparentKey": "/library/metadata/48780",
+    "parentKey": "/library/metadata/48781",
+    "grandparentTitle": "Lupin",
+    "parentTitle": "Season 4",
+    "originalTitle": "第8話「ホーンテッドホテルへようこそ」",
+    "contentRating": "TV-14",
+    "summary": "",
+    "index": 8,
+    "parentIndex": 4,
+    "audienceRating": 5.0,
+    "year": 2021,
+    "thumb": "/library/metadata/48789/thumb/1793514849",
+    "art": "/library/metadata/48780/art/1793514841",
+    "grandparentThumb": "/library/metadata/48780/thumb/1793514841",
+    "grandparentArt": "/library/metadata/48780/art/1793514841",
+    "grandparentTheme": "/library/metadata/48780/theme/1793514841",
+    "duration": 2922944,
+    "addedAt": 1793510126,
+    "updatedAt": 1793514849,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "chapterSource": "media",
+    "loudnessAnalysisVersion": "0.02",
+    "Media": [
+     {
+      "videoResolution": "1080"
+     }
+    ]
+   },
+   {
+    "ratingKey": "48782",
+    "key": "/library/metadata/48782",
+    "parentRatingKey": "48781",
+    "grandparentRatingKey": "48780",
+    "guid": "local://48782",
+    "parentGuid": "local://48781",
+    "grandparentGuid": "plex://show/5e165ad63d4bbb00375a4a3a",
+    "grandparentSlug": "lupin",
+    "type": "episode",
+    "title": "Episode 1",
+    "titleSort": "Le mariage de Lupin III",
+    "grandparentKey": "/library/metadata/48780",
+    "parentKey": "/library/metadata/48781",
+    "grandparentTitle": "Lupin",
+    "parentTitle": "Season 4",
+    "originalTitle": "第1話「ルパン三世の結婚」",
+    "contentRating": "TV-14",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 4,
+    "audienceRating": 5.5,
+    "year": 2021,
+    "thumb": "/library/metadata/48782/thumb/1793514840",
+    "art": "/library/metadata/48780/art/1793514841",
+    "grandparentThumb": "/library/metadata/48780/thumb/1793514841",
+    "grandparentArt": "/library/metadata/48780/art/1793514841",
+    "grandparentTheme": "/library/metadata/48780/theme/1793514841",
+    "duration": 2381600,
+    "addedAt": 1793510125,
+    "updatedAt": 1793514840,
+    "audienceRatingImage": "themoviedb://image.rating",
+    "chapterSource": "media",
+    "loudnessAnalysisVersion": "0.02",
+    "Media": [
+     {
+      "videoResolution": "1080"
+     }
+    ]
+   }
+  ]
+ }
+}
