@@ -179,8 +179,9 @@ trivy:
     - trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$CI_REGISTRY_IMAGE:${CI_COMMIT_TAG#v}"
 
 # Pushes the .deb files to apt.sw-servers.net through a forced-command SSH account on the aptly
-# host (upload <file> on stdin, then publish). APT_PUBLISH_SSH_KEY: File variable, protected;
-# APT_KNOWN_HOSTS: the host key line of apt.int.sw-servers.net.
+# host (upload <file> on stdin, then publish). APT_PUBLISH_SSH_KEY (protected): the private key,
+# preferably base64-encoded on one line (base64 -w0 key) so that it can be masked; the raw key in a
+# File variable works too. APT_KNOWN_HOSTS: the host key line of apt.int.sw-servers.net.
 apt-publish:
   stage: publish
   image: alpine:3.22
@@ -197,7 +198,13 @@ apt-publish:
       VERSION=${CI_COMMIT_TAG#v}
       mkdir -p ~/.ssh && chmod 700 ~/.ssh
       printf '%s\n' "$APT_KNOWN_HOSTS" > ~/.ssh/known_hosts
-      cp "$APT_PUBLISH_SSH_KEY" ~/.ssh/id && chmod 600 ~/.ssh/id
+      umask 077
+      if [ -f "$APT_PUBLISH_SSH_KEY" ]; then key=$(cat "$APT_PUBLISH_SSH_KEY"); else key=$APT_PUBLISH_SSH_KEY; fi
+      case "$key" in
+        *"PRIVATE KEY"*) printf '%s\n' "$key" > ~/.ssh/id ;;
+        *) printf '%s' "$key" | tr -d ' \n\r' | base64 -d > ~/.ssh/id ;;
+      esac
+      unset key
       for arch in amd64 arm64; do
         f=plexbell_${VERSION}_${arch}.deb
         ssh -i ~/.ssh/id -o BatchMode=yes "$APT_PUBLISH_HOST" "upload $f" < "dist/$f"
