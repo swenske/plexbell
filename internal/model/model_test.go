@@ -23,10 +23,10 @@ func TestDedupeKey(t *testing.T) {
 
 func TestPosterAndLink(t *testing.T) {
 	ep := Item{Type: "episode", RatingKey: "e1", Thumb: "/ep", ShowThumb: "/show", SeasonThumb: "/season", ShowKey: "s", SeasonKey: "se"}
-	if p := (Announcement{Kind: KindEpisode, Items: []Item{ep}}).Poster(); p != "/show" {
+	if p := (Announcement{Kind: KindEpisode, Items: []Item{ep}}).Poster(""); p != "/show" {
 		t.Errorf("episode poster %q", p)
 	}
-	if p := (Announcement{Kind: KindSeason, Items: []Item{ep}}).Poster(); p != "/season" {
+	if p := (Announcement{Kind: KindSeason, Items: []Item{ep}}).Poster(""); p != "/season" {
 		t.Errorf("season poster %q", p)
 	}
 	if k := (Announcement{Kind: KindSeason, Items: []Item{ep}}).LinkKey(); k != "se" {
@@ -45,7 +45,37 @@ func TestPosterAndLink(t *testing.T) {
 
 func TestDigestHasNoPoster(t *testing.T) {
 	d := Announcement{Kind: KindDigest, Digest: []Announcement{{Kind: KindMovie, Items: []Item{{Thumb: "/m"}}}}}
-	if p := d.Poster(); p != "" {
+	if p := d.Poster(""); p != "" {
 		t.Errorf("digest poster %q", p)
+	}
+}
+
+func TestEpisodeImage(t *testing.T) {
+	yt := Item{Type: "episode", GUID: "tv.plex.agents.none://48867", Thumb: "/video", ShowThumb: "/channel", SeasonThumb: "/year"}
+	tv := Item{Type: "episode", GUID: "plex://episode/x", Thumb: "/still", ShowThumb: "/show", SeasonThumb: "/season"}
+	cases := []struct {
+		item  Item
+		kind  Kind
+		pref  string
+		want  string
+		label string
+	}{
+		{yt, KindEpisode, "", "/video", "library without agent: the video's thumbnail"},
+		{yt, KindEpisode, EpisodeImageAuto, "/video", "auto"},
+		{yt, KindSeason, "", "/video", "a batch of videos of one channel"},
+		{yt, KindShow, "", "/channel", "a new channel keeps the channel's picture"},
+		{yt, KindEpisode, EpisodeImageShow, "/channel", "show forced"},
+		{tv, KindEpisode, "", "/show", "matched show: the show's poster"},
+		{tv, KindSeason, "", "/season", "matched season: the season's poster"},
+		{tv, KindEpisode, EpisodeImageEpisode, "/still", "episode forced"},
+		{Item{Type: "episode", GUID: "tv.plex.agents.none://1", ShowThumb: "/channel"}, KindEpisode, "", "/channel", "no thumbnail yet: falls back"},
+	}
+	for _, c := range cases {
+		if got := (Announcement{Kind: c.kind, Items: []Item{c.item}}).Poster(c.pref); got != c.want {
+			t.Errorf("%s: got %q want %q", c.label, got, c.want)
+		}
+	}
+	if !(Item{GUID: "com.plexapp.agents.none://3"}).PersonalMedia() || (Item{GUID: "local://3"}).PersonalMedia() {
+		t.Error("PersonalMedia")
 	}
 }

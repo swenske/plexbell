@@ -49,6 +49,8 @@ notifiers:
     #priority: 3                      # 1 (min) to 5 (max)
     #poster: true                     # attach the poster (needs attachments on the ntfy server)
     #poster_width: 600
+    #episode_image: auto              # episodes: auto = the video's own thumbnail in libraries without agent
+                                      # (YouTube, home videos), the show's poster otherwise; or show, episode
     #summary: true
     #summary_max: 350                 # characters
     #buttons: true                    # Open in Plex, Plex Web, IMDb (TMDB when there is room)

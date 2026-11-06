@@ -76,6 +76,12 @@ type Item struct {
 	Tracks int
 }
 
+// PersonalMedia reports whether the item comes from a library without agent (home videos, YouTube
+// downloads): its own thumbnail is the real picture of the video, not a frame Plex picked.
+func (i Item) PersonalMedia() bool {
+	return strings.HasPrefix(i.GUID, "tv.plex.agents.none://") || strings.HasPrefix(i.GUID, "com.plexapp.agents.none://")
+}
+
 // Unmatched reports whether Plex has not identified the item yet (no agent match).
 func (i Item) Unmatched() bool {
 	return i.GUID == "" || strings.HasPrefix(i.GUID, "local://")
@@ -161,12 +167,31 @@ func (a Announcement) LinkKey() string {
 	return p.RatingKey
 }
 
-// Poster is the Plex path of the image attached to the notification.
-func (a Announcement) Poster() string {
+// Episode image choices of Poster.
+const (
+	EpisodeImageAuto    = "auto"    // the episode's own thumbnail in libraries without agent, else the show's poster
+	EpisodeImageShow    = "show"    // always the show's (or season's) poster
+	EpisodeImageEpisode = "episode" // always the episode's thumbnail
+)
+
+// Poster is the Plex path of the image attached to the notification; episodeImage chooses between the
+// episode's thumbnail and the show's poster for episodes and seasons (EpisodeImage*, empty = auto).
+func (a Announcement) Poster(episodeImage string) string {
 	if a.Kind == KindDigest {
 		return "" // the poster of one item would misrepresent a summary of many
 	}
 	p := a.Primary()
+	if (a.Kind == KindEpisode || a.Kind == KindSeason) && p.Thumb != "" {
+		switch episodeImage {
+		case EpisodeImageEpisode:
+			return p.Thumb
+		case EpisodeImageShow:
+		default:
+			if p.PersonalMedia() {
+				return p.Thumb
+			}
+		}
+	}
 	switch a.Kind {
 	case KindEpisode, KindShow:
 		if p.ShowThumb != "" {

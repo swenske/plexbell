@@ -81,7 +81,8 @@ Static binaries and the `.deb` files are also attached to every
 | album | `Artist — Album (2024)` | genres · 12 tracks · 48 min |
 | digest | `37 new items on home` | "12 movies · 3 shows (25 episodes) · 2 albums" and the first ten |
 
-Each carries the poster (resized by Plex, about 50 to 100 KB), an emoji tag, the plexbell icon, a click
+Each carries the poster (resized by Plex, about 50 to 100 KB; for episodes of a library without agent,
+such as YouTube downloads, the video's own thumbnail), an emoji tag, the plexbell icon, a click
 action and up to three buttons:
 
 - **Open in Plex** (also what a tap on the notification opens): for movies and shows Plex knows, their
@@ -149,6 +150,7 @@ errors, and `plexbell check` validates everything.
 | `notifiers[].token` / `token_file` | none | ntfy access token; or `username` + `password` (`password_file`) |
 | `notifiers[].priority` | `3` | 1 to 5 |
 | `notifiers[].poster` / `poster_width` | `true` / `600` | attach the poster, its width in pixels |
+| `notifiers[].episode_image` | `auto` | image of episodes and seasons: `auto` = the episode's own thumbnail in libraries without agent (YouTube downloads, home videos), the show's (or season's) poster otherwise; `show`; `episode` |
 | `notifiers[].summary` / `summary_max` | `true` / `350` | include the summary, cut at this many characters |
 | `notifiers[].buttons` | `true` | Open in Plex, Plex Web, IMDb (TMDB when there is room) |
 | `notifiers[].app_links` | `true` | movies and shows link to `watch.plex.tv` (opens the Plex app on phones) |

@@ -106,8 +106,8 @@ func TestEpisodeSeasonShow(t *testing.T) {
 	if m.Title != "Nouvelle série : The Bear (2022)" || !strings.HasPrefix(m.Body, "Comédie, Drame · 2 saisons · 3 épisodes") {
 		t.Errorf("show %q / %q", m.Title, m.Body)
 	}
-	if !strings.HasSuffix(m.Click, "%2F100") || newShow.Poster() != "/show/thumb" {
-		t.Errorf("show link %q poster %q", m.Click, newShow.Poster())
+	if !strings.HasSuffix(m.Click, "%2F100") || newShow.Poster("") != "/show/thumb" {
+		t.Errorf("show link %q poster %q", m.Click, newShow.Poster(""))
 	}
 }
 

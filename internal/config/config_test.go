@@ -44,7 +44,7 @@ notifiers:
 	if n.Token != "tk_abc" || n.Type != "ntfy" || n.URL != "https://ntfy.example.net" || n.Priority != 3 {
 		t.Errorf("notifier = %+v", n)
 	}
-	if !n.PosterEnabled() || !n.SummaryEnabled() || !n.ButtonsEnabled() || n.IconURL() != DefaultIcon {
+	if !n.PosterEnabled() || !n.SummaryEnabled() || !n.ButtonsEnabled() || n.IconURL() != DefaultIcon || n.EpisodeImage != "auto" {
 		t.Errorf("notifier defaults wrong")
 	}
 	if c.PollInterval.D() != 5*time.Minute || c.Grouping.Window.D() != 3*time.Minute ||
@@ -77,10 +77,10 @@ servers:
   - {name: a, url: "ftp://x", token: t}
   - {name: A, url: "http://x:32400"}
 notifiers:
-  - {name: n, url: "https://ntfy.sh", topic: "a/b", priority: 9, types: [films], servers: [zzz], templates: {film: {title: x}}}
+  - {name: n, url: "https://ntfy.sh", topic: "a/b", priority: 9, types: [films], servers: [zzz], templates: {film: {title: x}}, episode_image: still}
   - {name: m, type: gotify, url: "https://g"}`, []string{
 			`language: "de"`, "poll_interval", "servers[0].url", `"A" is used twice`, "servers[1]: token",
-			"topic", "priority", "types", "unknown server", "unknown kind", `"gotify"`,
+			"topic", "priority", "types", "unknown server", "unknown kind", `"gotify"`, "episode_image",
 		}},
 		"bad duration": {`poll_interval: soon`, []string{"invalid duration"}},
 	}

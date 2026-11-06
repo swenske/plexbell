@@ -102,7 +102,7 @@ func Options(c config.Notifier) render.Options {
 func (d *Dispatcher) Send(ctx context.Context, t Target, a model.Announcement, images map[string]image) bool {
 	log := d.Log.With("notifier", t.Config.Name, "kind", string(a.Kind))
 	m := t.Renderer.Render(a, Options(t.Config))
-	poster := a.Poster()
+	poster := a.Poster(t.Config.EpisodeImage)
 	if t.Config.PosterEnabled() && poster != "" {
 		key := fmt.Sprintf("%s|%s|%d", a.Server.Name, poster, t.Config.PosterWidth)
 		img, ok := images[key]

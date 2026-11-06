@@ -97,6 +97,7 @@ type Notifier struct {
 	Priority     int                 `yaml:"priority"`
 	Poster       *bool               `yaml:"poster"`
 	PosterWidth  int                 `yaml:"poster_width"`
+	EpisodeImage string              `yaml:"episode_image"`
 	Summary      *bool               `yaml:"summary"`
 	SummaryMax   int                 `yaml:"summary_max"`
 	Buttons      *bool               `yaml:"buttons"`
@@ -323,6 +324,9 @@ func (c *Config) defaults() {
 		if n.PosterWidth == 0 {
 			n.PosterWidth = 600
 		}
+		if n.EpisodeImage == "" {
+			n.EpisodeImage = "auto"
+		}
 		if n.SummaryMax == 0 {
 			n.SummaryMax = 350
 		}
@@ -411,6 +415,11 @@ func (c *Config) Validate() error {
 		}
 		if n.PosterWidth < 100 || n.PosterWidth > 2000 {
 			bad("%s.poster_width: %d (100 to 2000)", pre, n.PosterWidth)
+		}
+		switch n.EpisodeImage {
+		case "auto", "show", "episode":
+		default:
+			bad("%s.episode_image: %q (auto, show, episode)", pre, n.EpisodeImage)
 		}
 		for _, s := range n.Servers {
 			if !names[strings.ToLower(s)] {
