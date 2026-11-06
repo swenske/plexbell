@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0](https://gitlab.sw-servers.net/swenske/plexbell/compare/v1.0.0...v1.1.0) (2026-11-06)
+
+### Features
+
+* episodes of libraries without agent show their own thumbnail ([e358eae](https://gitlab.sw-servers.net/swenske/plexbell/commit/e358eae04df9bdb71a091884fd6c650e94ce9d18))
+
 ## 1.0.0 (2026-11-02)
 
 ### Features
