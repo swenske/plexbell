@@ -233,10 +233,12 @@ release-assets:
         # the release is created by semantic-release just before the tag pipeline: retry while it appears
         ok=""
         for i in 1 2 3 4 5 6; do
-          code=$(curl -sS -o /dev/null -w '%{http_code}' -H "PRIVATE-TOKEN: $SEMANTIC_RELEASE_TOKEN" \
+          code=$(curl -sS -o /tmp/link.json -w '%{http_code}' -H "PRIVATE-TOKEN: $SEMANTIC_RELEASE_TOKEN" \
             --data-urlencode "name=$f" --data-urlencode "url=$PUBLIC_PKG/$f" --data-urlencode "link_type=package" \
             "$CI_API_V4_URL/projects/$CI_PROJECT_ID/releases/$CI_COMMIT_TAG/assets/links")
           case $code in 201|409|422) ok=1; break ;; esac
+          # the link is there already (the tag's pipeline run again): 400 "has already been taken"
+          if [ "$code" = 400 ] && grep -q 'already been taken' /tmp/link.json; then ok=1; echo "$f already attached"; break; fi
           echo "release link $f: HTTP $code, retrying in 20 s (attempt $i)"; sleep 20
         done
         [ -n "$ok" ] || { echo "could not attach $f to the release"; exit 1; }
