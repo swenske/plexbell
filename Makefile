@@ -3,7 +3,7 @@ VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null | sed 's/^v/
 GO      ?= go
 LDFLAGS := -s -w -X main.version=$(VERSION)
 ARCHES  ?= amd64 arm64
-NFPM    ?= docker run --rm -u $(shell id -u):$(shell id -g) -v $(CURDIR):/src -w /src -e ARCH -e VERSION -e BINARY goreleaser/nfpm:v2.48.0
+NFPM    ?= docker run --rm -u $(shell id -u):$(shell id -g) -v $(CURDIR):/src -w /src -e ARCH -e VERSION goreleaser/nfpm:v2.48.0
 GOLANGCI_LINT ?= golangci-lint
 
 .PHONY: build test lint dist deb checksums image clean
@@ -29,7 +29,7 @@ dist:
 
 deb: dist
 	@for arch in $(ARCHES); do \
-	  ARCH=$$arch VERSION=$(VERSION) BINARY=dist/plexbell-linux-$$arch $(NFPM) package -p deb -f packaging/nfpm.yaml -t dist/ || exit 1; \
+	  ARCH=$$arch VERSION=$(VERSION) $(NFPM) package -p deb -f packaging/nfpm.yaml -t dist/ || exit 1; \
 	done
 
 checksums:

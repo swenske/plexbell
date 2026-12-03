@@ -1,4 +1,4 @@
-# nfpm configuration of the .deb (ARCH, VERSION and BINARY come from the environment, see the Makefile)
+# nfpm configuration of the .deb (ARCH and VERSION come from the environment, see the Makefile)
 name: plexbell
 arch: ${ARCH}
 platform: linux
@@ -18,7 +18,7 @@ homepage: https://gitlab.sw-servers.net/swenske/plexbell
 license: MIT
 
 contents:
-  - src: ${BINARY}
+  - src: dist/plexbell-linux-${ARCH}
     dst: /usr/bin/plexbell
     expand: true
     file_info:
