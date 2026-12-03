@@ -2,19 +2,25 @@
 # Pipelines
 # - merge requests and branches: lint, tests, image build without push
 # - push on main: same + semantic-release (tag vX.Y.Z, GitLab release, CHANGELOG)
-# - tag vX.Y.Z: binaries, .deb (amd64 + arm64), image X.Y.Z / X.Y / X / latest (amd64 + arm64),
-#   .deb published to apt.sw-servers.net, files attached to the GitLab release
-
-workflow:
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
-      when: never                      # no duplicate branch + MR pipelines
-    - if: '$CI_COMMIT_BRANCH && $CI_COMMIT_TITLE =~ /^chore\(release\): /'
-      when: never                      # the release commit itself; the tag runs the build
-    - if: $CI_COMMIT_BRANCH || $CI_COMMIT_TAG
+# - tag vX.Y.Z: binaries, .deb (amd64 + arm64), image X.Y.Z / X.Y / X / latest (amd64 + arm64) scanned
+#   by trivy, .deb published to apt.sw-servers.net, files attached to the GitLab release
 
 include:
+  # workflow rules, hadolint, commitlint (merge requests)
+  - component: gitlab.sw-servers.net/ci-cd/workflow/workflow@v1.0.0
+  - component: gitlab.sw-servers.net/ci-cd/hadolint/hadolint@v1.0.0
+  - component: gitlab.sw-servers.net/ci-cd/commitlint/commitlint@v1.0.0
+  # the image: checked in merge requests and branches, released on tags (the Dockerfile cross-compiles,
+  # so arm64 needs no emulation on the amd64 runner), each time once `plexbell version` answers;
+  # then scanned by trivy
+  - component: gitlab.sw-servers.net/ci-cd/docker/docker@v1.0.0
+    inputs:
+      smoke_test: docker run --rm "$IMAGE" version
+      platforms: linux/amd64,linux/arm64
+      registry_cache: true
+  - component: gitlab.sw-servers.net/ci-cd/trivy/trivy@v1.0.0
+    inputs:
+      stage: publish
   # semantic-release job (stage release, push pipelines of main only; needs SEMANTIC_RELEASE_TOKEN)
   - project: ci-cd/semantic-release
     ref: v2.0.0
@@ -29,11 +35,6 @@ stages:
 
 variables:
   GO_IMAGE: golang:1.27-trixie
-  # The name people pull (the internal $CI_REGISTRY_IMAGE carries a port); same repository.
-  PUBLIC_IMAGE: registry.sw-servers.net/swenske/plexbell
-  # The Dockerfile cross-compiles, so arm64 needs no emulation on the amd64 runner
-  BUILD_PLATFORMS: linux/amd64,linux/arm64
-  BUILD_RUNNER_TAG: build
   GOPATH: $CI_PROJECT_DIR/.go
   GOFLAGS: -mod=readonly
 
@@ -55,24 +56,6 @@ golangci-lint:
   script:
     - golangci-lint run ./...
 
-hadolint:
-  image: hadolint/hadolint:v2.15.1-debian
-  stage: lint
-  script:
-    - hadolint Dockerfile
-
-commitlint:
-  image: node:24-alpine
-  stage: lint
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-  variables:
-    GIT_DEPTH: 0
-  script:
-    - npm install --silent --no-save @commitlint/cli@19 @commitlint/config-conventional@19
-    - npx commitlint --from "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --to HEAD --verbose
-    - echo "$CI_MERGE_REQUEST_TITLE" | npx commitlint --verbose
-
 govulncheck:
   extends: .go
   stage: lint
@@ -87,30 +70,6 @@ test:
     - go test -race -count=1 -coverprofile=coverage.out ./...
     - go tool cover -func=coverage.out | tail -1
   coverage: '/total:\s+\(statements\)\s+(\d+\.\d+)%/'
-
-.docker:
-  image: docker:29.9.1-cli
-  tags:
-    - $BUILD_RUNNER_TAG
-  before_script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
-  after_script:
-    # the runner builds with the host's Docker (small disk): drop dangling images and most of the
-    # build cache, of the default builder and of the buildx one
-    - docker image prune -f >/dev/null 2>&1 || true
-    - docker builder prune -f --keep-storage 1GB >/dev/null 2>&1 || true
-    - docker buildx prune -f --builder ci --keep-storage 1GB >/dev/null 2>&1 || true
-
-build-check:
-  extends: .docker
-  stage: build
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH
-  script:
-    - docker build --pull --build-arg VERSION=0.0.0-ci.$CI_PIPELINE_ID -t plexbell:ci-$CI_PIPELINE_ID .
-    - docker run --rm plexbell:ci-$CI_PIPELINE_ID version
-    - docker rmi plexbell:ci-$CI_PIPELINE_ID >/dev/null 2>&1 || true
 
 # Static binaries and tarballs
 dist:
@@ -142,41 +101,6 @@ deb:
     paths:
       - dist/
     expire_in: 30 days
-
-docker-image:
-  extends: [.docker, .tag-rules]
-  stage: build
-  script:
-    - |
-      VERSION=${CI_COMMIT_TAG#v}; MAJOR=${VERSION%%.*}; MINOR=${VERSION#*.}; MINOR=${MINOR%%.*}
-      CREATED=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-      echo "building $VERSION (build $CI_PIPELINE_ID) for $BUILD_PLATFORMS"
-      docker buildx create --name ci --driver docker-container --bootstrap --use >/dev/null 2>&1 || docker buildx use ci
-      docker buildx build --pull --platform "$BUILD_PLATFORMS" --push \
-        --provenance=false --sbom=false \
-        --build-arg VERSION=$VERSION --build-arg BUILD_RELEASE=$CI_PIPELINE_ID \
-        --label org.opencontainers.image.created=$CREATED --label org.opencontainers.image.revision=$CI_COMMIT_SHA \
-        --annotation index:org.opencontainers.image.version=$VERSION \
-        --annotation index:org.opencontainers.image.created=$CREATED \
-        --cache-from type=registry,ref=$CI_REGISTRY_IMAGE:buildcache \
-        --cache-to type=registry,ref=$CI_REGISTRY_IMAGE:buildcache,mode=max \
-        -t $CI_REGISTRY_IMAGE:$VERSION -t $CI_REGISTRY_IMAGE:$MAJOR.$MINOR -t $CI_REGISTRY_IMAGE:$MAJOR -t $CI_REGISTRY_IMAGE:latest .
-      echo "pushed $PUBLIC_IMAGE:$VERSION / :$MAJOR.$MINOR / :$MAJOR / :latest"
-
-trivy:
-  extends: .tag-rules
-  image:
-    name: aquasec/trivy:0.76.0
-    entrypoint: [""]
-  stage: publish
-  needs:
-    - docker-image
-  allow_failure: true
-  variables:
-    TRIVY_USERNAME: $CI_REGISTRY_USER
-    TRIVY_PASSWORD: $CI_REGISTRY_PASSWORD
-  script:
-    - trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$CI_REGISTRY_IMAGE:${CI_COMMIT_TAG#v}"
 
 # Pushes the .deb files to apt.sw-servers.net through a forced-command SSH account on the aptly
 # host (upload <file> on stdin, then publish). APT_PUBLISH_SSH_KEY (protected): the private key,
