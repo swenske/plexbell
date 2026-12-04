@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1](https://gitlab.sw-servers.net/swenske/plexbell/compare/v1.1.0...v1.1.1) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update module go.yaml.in/yaml/v3 to v4 ([b38b778](https://gitlab.sw-servers.net/swenske/plexbell/commit/b38b778f1ed1a9cb00bd8effe516176ec7511e26))
+
 ## [1.1.0](https://gitlab.sw-servers.net/swenske/plexbell/compare/v1.0.0...v1.1.0) (2026-11-06)
 
 ### Features
