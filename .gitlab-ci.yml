@@ -9,7 +9,7 @@ include:
   # workflow rules, hadolint, commitlint (merge requests)
   - component: gitlab.sw-servers.net/ci-cd/workflow/workflow@v1.0.0
   - component: gitlab.sw-servers.net/ci-cd/hadolint/hadolint@v1.0.0
-  - component: gitlab.sw-servers.net/ci-cd/commitlint/commitlint@v1.0.0
+  - component: gitlab.sw-servers.net/ci-cd/commitlint/commitlint@v1.0.2
   # golangci-lint, govulncheck, go-test; on tags, go-dist: `make dist` (static binaries and tarballs)
   - component: gitlab.sw-servers.net/ci-cd/go/go@v1.0.0
     inputs:
