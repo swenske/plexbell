@@ -16,7 +16,7 @@ include:
       dist: true
   # on tags: the .deb files (packaging/nfpm.yaml), published to apt.sw-servers.net (APT_PUBLISH_SSH_KEY,
   # APT_KNOWN_HOSTS) and attached with the tarballs to the GitLab release (SEMANTIC_RELEASE_TOKEN)
-  - component: gitlab.sw-servers.net/ci-cd/deb/deb@v1.0.0
+  - component: gitlab.sw-servers.net/ci-cd/deb/deb@v1.0.2
   # the image: checked in merge requests and branches, released on tags (the Dockerfile cross-compiles,
   # so arm64 needs no emulation on the amd64 runner), each time once `plexbell version` answers;
   # then scanned by trivy
