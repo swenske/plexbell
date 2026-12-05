@@ -25,7 +25,7 @@ include:
       smoke_test: docker run --rm "$IMAGE" version
       platforms: linux/amd64,linux/arm64
       registry_cache: true
-  - component: gitlab.sw-servers.net/ci-cd/trivy/trivy@v1.0.0
+  - component: gitlab.sw-servers.net/ci-cd/trivy/trivy@v1.0.1
     inputs:
       stage: publish
   # semantic-release job (stage release, push pipelines of main only; needs SEMANTIC_RELEASE_TOKEN)
