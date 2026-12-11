@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.2](https://gitlab.sw-servers.net/swenske/plexbell/compare/v1.1.1...v1.1.2) (2026-12-11)
+
+### Bug Fixes
+
+* **deps:** update module github.com/coder/websocket to v1.8.16 ([19b55eb](https://gitlab.sw-servers.net/swenske/plexbell/commit/19b55eb4c2f16f86e4ba347525728ae10241c272))
+
 ## [1.1.1](https://gitlab.sw-servers.net/swenske/plexbell/compare/v1.1.0...v1.1.1) (2026-12-04)
 
 ### Bug Fixes
