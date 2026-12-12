@@ -20,7 +20,7 @@ include:
   # the image: checked in merge requests and branches, released on tags (the Dockerfile cross-compiles,
   # so arm64 needs no emulation on the amd64 runner), each time once `plexbell version` answers;
   # then scanned by trivy
-  - component: gitlab.sw-servers.net/ci-cd/docker/docker@v1.0.1
+  - component: gitlab.sw-servers.net/ci-cd/docker/docker@v1.0.2
     inputs:
       smoke_test: docker run --rm "$IMAGE" version
       platforms: linux/amd64,linux/arm64
